@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Kenzo Liv Gunawan - Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+    /* -------------------------------------------------------
+
+       ROOT COLORS & GLOBALS
+
+    ------------------------------------------------------- */
+
+    :root {
+
+      --bg-main: #f7f3ec;
+
+      --bg-soft: #fffaf4;
+
+      --accent: #c89a6a;
+
+      --accent-strong: #a26a38;
+
+      --accent-soft: #f0dfcf;
+
+      --text-dark: #252525;
+
+      --text-soft: #6f6f6f;
+
+      --radius-xl: 26px;
+
+      --radius-lg: 20px;
+
+      --radius-md: 14px;
+
+      --shadow-soft: 0 18px 40px rgba(0,0,0,0.12);
+
+      --shadow-strong: 0 28px 60px rgba(0,0,0,0.18);
+
+      --cursor-size: 18px;
+
+    }
+
+    * {
+
+      margin: 0;
+
+      padding: 0;
+
+      box-sizing: border-box;
+
+    }
+
+    html {
+
+      scroll-behavior: smooth;
+
+    }
+
+    body {
+
+      font-family: "Poppins", sans-serif;
+
+      background:
+
+        radial-gradient(circle at 0% 0%, #fff2e4 0, transparent 60%),
+
+        radial-gradient(circle at 100% 100%, #ffead4 0, transparent 60%),
+
+        linear-gradient(180deg, #f7f3ec, #f3ece6);
+
+      color: var(--text-dark);
+
+      overflow-x: hidden;
+
+      position: relative;
+
+    }
+
+    a {
+
+      color: inherit;
+
+      text-decoration: none;
+
+    }
+
+    /* -------------------------------------------------------
+
+       DECORATIVE FLOATING BLOBS
+
+    ------------------------------------------------------- */
+
+    .bg-floating {
+
+      position: fixed;
+
+      width: 260px;
+
+      height: 260px;
+
+      filter: blur(40px);
+
+      opacity: 0.6;
+
+      border-radius: 35px;
+
+      background: rgba(255, 222, 194, 0.5);
+
+      animation: floatBox 9s infinite ease-in-out alternate;
+
+      z-index: -10;
+
+      pointer-events: none;
+
+    }
+
+    .bg1 { top: 80px; left: -80px; }
+
+    .bg2 { bottom: 120px; right: -90px; background: rgba(255,210,180,0.55); }
+
+    .bg3 { top: 700px; right: 12%; background: rgba(255,235,205,0.5); }
+
+    @keyframes floatBox {
+
+      0% { transform: translateY(0) translateX(0); }
+
+      50% { transform: translateY(-26px) translateX(10px); }
+
+      100% { transform: translateY(10px) translateX(-8px); }
+
+    }
+
+    /* -------------------------------------------------------
+
+       CUSTOM CURSOR
+
+    ------------------------------------------------------- */
+
+    .cursor-dot {
+
+      width: var(--cursor-size);
+
+      height: var(--cursor-size);
+
+      position: fixed;
+
+      top: 0;
+
+      left: 0;
+
+      border-radius: 50%;
+
+      pointer-events: none;
+
+      background: rgba(180,120,80,0.35);
+
+      transform: translate(-50%, -50%);
+
+      transition: 0.05s linear;
+
+      z-index: 9999;
+
+    }
+
+    /* -------------------------------------------------------
+
+       NAVBAR - GLASS
+
+    ------------------------------------------------------- */
+
+    .navbar {
+
+      position: fixed;
+
+      top: 0;
+
+      width: 100%;
+
+      padding: 14px 8%;
+
+      background: rgba(255, 250, 243, 0.82);
+
+      backdrop-filter: blur(18px);
+
+      border-bottom: 1px solid rgba(210,210,210,0.5);
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      z-index: 50;
+
+    }
+
+    .navbar-left {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+    }
+
+    .logo-mark {
+
+      width: 34px;
+
+      height: 34px;
+
+      border-radius: 12px;
+
+      background: radial-gradient(circle at 30% 30%, #ffe4c4, #c89a6a);
+
+      box-shadow: 0 10px 25px rgba(150, 90, 40, 0.45);
+
+    }
+
+    .logo {
+
+      font-size: 18px;
+
+      letter-spacing: 4px;
+
+      font-weight: 700;
+
+      color: var(--accent-strong);
+
+    }
+
+    .nav-links {
+
+      display: flex;
+
+      list-style: none;
+
+      gap: 18px;
+
+    }
+
+    .nav-links a {
+
+      font-size: 13px;
+
+      color: var(--text-soft);
+
+      padding: 7px 13px;
+
+      border-radius: 999px;
+
+      transition: 0.18s;
+
+    }
+
+    .nav-links a:hover {
+
+      background: #f0dfcf;
+
+      color: var(--accent-strong);
+
+      transform: translateY(-1px);
+
+    }
+
+    /* -------------------------------------------------------
+
+       HERO SECTION
+
+    ------------------------------------------------------- */
+
+    .hero {
+
+      min-height: 96vh;
+
+      position: relative;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      text-align: left;
+
+      padding: 110px 8% 80px;
+
+      gap: 40px;
+
+    }
+
+    .hero-bg {
+
+      position: absolute;
+
+      inset: 0;
+
+      background:
+
+        linear-gradient(120deg, rgba(0,0,0,0.55), rgba(0,0,0,0.4)),
+
+        url('bg12.jpeg') center/cover no-repeat;
+
+      z-index: -2;
+
+    }
+
+    .hero-overlay {
+
+      position: absolute;
+
+      inset: 0;
+
+      background: radial-gradient(circle at top, rgba(0,0,0,0.3), transparent 55%);
+
+      z-index: -1;
+
+    }
+
+    .hero-content {
+
+      max-width: 520px;
+
+      color: white;
+
+      animation: heroFade 1.2s ease forwards;
+
+      opacity: 0;
+
+      transform: translateY(20px);
+
+    }
+
+    .hero-kicker {
+
+      font-size: 13px;
+
+      text-transform: uppercase;
+
+      letter-spacing: 2px;
+
+      opacity: 0.9;
+
+    }
+
+    .hero h1 {
+
+      font-size: 44px;
+
+      margin: 8px 0;
+
+      line-height: 1.1;
+
+    }
+
+    .hero h1 span {
+
+      color: #fddbb5;
+
+    }
+
+    .hero p {
+
+      font-size: 15px;
+
+      opacity: 0.94;
+
+      max-width: 420px;
+
+    }
+
+    .hero-actions {
+
+      margin-top: 20px;
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 10px;
+
+    }
+
+    .btn-main {
+
+      padding: 11px 24px;
+
+      font-size: 14px;
+
+      border-radius: 999px;
+
+      color: #111;
+
+      background: linear-gradient(120deg, #f7d1aa, #c89a6a);
+
+      box-shadow: 0 14px 35px rgba(100,60,20,0.55);
+
+      border: none;
+
+      cursor: pointer;
+
+      font-weight: 600;
+
+      transition: 0.2s;
+
+    }
+
+    .btn-main:hover {
+
+      filter: brightness(1.05);
+
+      transform: translateY(-1px);
+
+    }
+
+    .btn-ghost {
+
+      padding: 9px 18px;
+
+      font-size: 13px;
+
+      border-radius: 999px;
+
+      color: white;
+
+      border: 1px solid rgba(255,255,255,0.5);
+
+      background: transparent;
+
+      cursor: pointer;
+
+      transition: 0.2s;
+
+    }
+
+    .btn-ghost:hover {
+
+      background: rgba(255,255,255,0.12);
+
+    }
+
+    .hero-side {
+
+      max-width: 360px;
+
+      background: rgba(255,255,255,0.08);
+
+      padding: 18px;
+
+      border-radius: 24px;
+
+      border: 1px solid rgba(255,255,255,0.3);
+
+      backdrop-filter: blur(14px);
+
+      color: #f9f5f0;
+
+      box-shadow: 0 24px 50px rgba(0,0,0,0.4);
+
+      animation: heroFade 1.4s ease forwards;
+
+      opacity: 0;
+
+      transform: translateY(22px);
+
+    }
+
+    .hero-side h3 {
+
+      font-size: 16px;
+
+      margin-bottom: 8px;
+
+    }
+
+    .hero-side p {
+
+      font-size: 13px;
+
+      opacity: 0.9;
+
+    }
+
+    .hero-tags {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 6px;
+
+      margin-top: 10px;
+
+    }
+
+    .hero-tag {
+
+      font-size: 11px;
+
+      padding: 4px 10px;
+
+      border-radius: 999px;
+
+      background: rgba(255,255,255,0.15);
+
+      border: 1px solid rgba(255,255,255,0.3);
+
+    }
+
+    @keyframes heroFade {
+
+      to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+      }
+
+    }
+
+    /* -------------------------------------------------------
+
+       GENERIC SECTION
+
+    ------------------------------------------------------- */
+
+    .section {
+
+      padding: 90px 8% 100px;
+
+      position: relative;
+
+    }
+
+    .section-header {
+
+      margin-bottom: 32px;
+
+      position: relative;
+
+    }
+
+    .section-title {
+
+      font-size: 26px;
+
+      color: var(--accent-strong);
+
+      margin-bottom: 6px;
+
+    }
+
+    .section-subtitle {
+
+      font-size: 14px;
+
+      color: var(--text-soft);
+
+      max-width: 520px;
+
+    }
+
+    .section-header::before {
+
+      content: "";
+
+      position: absolute;
+
+      top: -16px;
+
+      left: 0;
+
+      width: 80px;
+
+      height: 3px;
+
+      border-radius: 999px;
+
+      background: linear-gradient(120deg, #d6a876, #b27b49);
+
+      opacity: 0.7;
+
+    }
+
+    /* -------------------------------------------------------
+
+       ABOUT & EDUCATION
+
+    ------------------------------------------------------- */
+
+    .about-layout {
+
+      display: grid;
+
+      grid-template-columns: minmax(260px, 1.1fr) minmax(260px, 1.1fr);
+
+      gap: 24px;
+
+    }
+
+    .about-card {
+
+      background: white;
+
+      padding: 20px;
+
+      border-radius: var(--radius-xl);
+
+      border: 1px solid #e6d4c4;
+
+      box-shadow: var(--shadow-soft);
+
+      position: relative;
+
+      overflow: hidden;
+
+    }
+
+    .about-card::after {
+
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      background: radial-gradient(circle at top right, rgba(255,230,200,0.5), transparent 60%);
+
+      opacity: 0;
+
+      transition: 0.3s;
+
+    }
+
+    .about-card:hover::after {
+
+      opacity: 1;
+
+    }
+
+    .about-card h3 {
+
+      font-size: 16px;
+
+      margin-bottom: 8px;
+
+    }
+
+    .about-card p,
+
+    .about-card li {
+
+      font-size: 13px;
+
+      color: var(--text-soft);
+
+    }
+
+    .about-card ul {
+
+      list-style: disc;
+
+      margin-left: 18px;
+
+      margin-top: 4px;
+
+    }
+
+    .about-list-spaced li {
+
+      margin-bottom: 3px;
+
+    }
+
+    .subsection-title {
+
+      margin-top: 40px;
+
+      margin-bottom: 14px;
+
+      font-size: 19px;
+
+      color: var(--accent-strong);
+
+    }
+
+    /* SCHOOL GRID 4:3 */
+
+    .school-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+      gap: 18px;
+
+    }
+
+    .school-card {
+
+      background: white;
+
+      border-radius: var(--radius-xl);
+
+      box-shadow: var(--shadow-soft);
+
+      border: 1px solid #e6d4c4;
+
+      overflow: hidden;
+
+      position: relative;
+
+      opacity: 0;
+
+      transform: translateY(32px);
+
+      transition: all 0.9s ease;
+
+    }
+
+    .school-card img {
+
+      width: 100%;
+
+      aspect-ratio: 4 / 3; /* 4:3 RATIO */
+
+      object-fit: cover;
+
+      display: block;
+
+    }
+
+    .school-info {
+
+      padding: 14px;
+
+      color: var(--text-soft);
+
+    }
+
+    .school-info h4 {
+
+      font-size: 15px;
+
+      margin-bottom: 4px;
+
+      color: var(--accent-strong);
+
+    }
+
+    /* -------------------------------------------------------
+
+       GENERIC CARD GRID
+
+    ------------------------------------------------------- */
+
+    .card-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+      gap: 20px;
+
+    }
+
+    .card {
+
+      background: white;
+
+      padding: 16px;
+
+      border-radius: var(--radius-xl);
+
+      box-shadow: var(--shadow-soft);
+
+      border: 1px solid #e6d4c4;
+
+      opacity: 0;
+
+      transform: translateY(30px);
+
+      transition: all 0.9s ease;
+
+      position: relative;
+
+      overflow: hidden;
+
+    }
+
+    .card::before {
+
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.6), transparent 60%);
+
+      opacity: 0;
+
+      transition: 0.3s;
+
+    }
+
+    .card:hover::before {
+
+      opacity: 1;
+
+    }
+
+    .card:hover {
+
+      transform: translateY(-8px) scale(1.01);
+
+      box-shadow: var(--shadow-strong);
+
+    }
+
+    .card h3 {
+
+      font-size: 15px;
+
+      margin-bottom: 6px;
+
+      color: var(--accent-strong);
+
+    }
+
+    .card p {
+
+      font-size: 13px;
+
+      color: var(--text-soft);
+
+    }
+
+    /* IMAGES INSIDE CARDS DEFAULT (1:1 for other sections) */
+
+    .card img {
+
+      width: 100%;
+
+      aspect-ratio: 1 / 1;
+
+      object-fit: cover;
+
+      border-radius: var(--radius-md);
+
+      margin-bottom: 8px;
+
+      display: block;
+
+    }
+
+    /* CERTIFICATE CARD IMAGE 4:3 */
+
+    .cert-card img {
+
+      aspect-ratio: 4 / 3; /* override to 4:3 */
+
+    }
+
+    /* REVEAL CLASS */
+
+    .reveal {
+
+      opacity: 1 !important;
+
+      transform: translateY(0) !important;
+
+    }
+
+    /* -------------------------------------------------------
+
+       TIMELINE (inside academic)
+
+    ------------------------------------------------------- */
+
+    .timeline {
+
+      margin-top: 30px;
+
+      border-left: 3px solid #e1cbb4;
+
+      padding-left: 18px;
+
+    }
+
+    .timeline-item {
+
+      margin-bottom: 18px;
+
+      opacity: 0;
+
+      transform: translateY(25px);
+
+      transition: all 0.8s ease;
+
+    }
+
+    .timeline-item h4 {
+
+      font-size: 14px;
+
+      color: var(--accent-strong);
+
+      margin-bottom: 2px;
+
+    }
+
+    .timeline-item span {
+
+      font-size: 12px;
+
+      color: var(--text-soft);
+
+    }
+
+    .timeline-item p {
+
+      font-size: 13px;
+
+      color: var(--text-soft);
+
+      margin-top: 4px;
+
+    }
+
+    /* -------------------------------------------------------
+
+       CONTACT SECTION
+
+    ------------------------------------------------------- */
+
+    .contact-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+      gap: 20px;
+
+    }
+
+    .contact-card {
+
+      background: white;
+
+      padding: 20px;
+
+      border-radius: var(--radius-xl);
+
+      box-shadow: var(--shadow-soft);
+
+      border: 1px solid #e6d4c4;
+
+    }
+
+    .contact-card h3 {
+
+      font-size: 16px;
+
+      margin-bottom: 10px;
+
+      color: var(--accent-strong);
+
+    }
+
+    .contact-card ul {
+
+      list-style: none;
+
+      font-size: 13px;
+
+      color: var(--text-soft);
+
+    }
+
+    .contact-card li {
+
+      margin-bottom: 5px;
+
+    }
+
+    .contact-form {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 8px;
+
+    }
+
+    .contact-form input,
+
+    .contact-form textarea {
+
+      width: 100%;
+
+      border-radius: 12px;
+
+      border: 1px solid #d8c8b8;
+
+      padding: 10px;
+
+      font-size: 14px;
+
+      font-family: inherit;
+
+      resize: vertical;
+
+      background: #fffaf4;
+
+    }
+
+    .contact-form textarea {
+
+      min-height: 110px;
+
+    }
+
+    .contact-form button {
+
+      padding: 10px 22px;
+
+      border-radius: 40px;
+
+      border: none;
+
+      background: linear-gradient(120deg, #d6a876, #b27b49);
+
+      color: white;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+    }
+
+    /* -------------------------------------------------------
+
+       FOOTER
+
+    ------------------------------------------------------- */
+
+    .footer {
+
+      padding: 22px;
+
+      background: #f3e7d8;
+
+      text-align: center;
+
+      font-size: 13px;
+
+      color: var(--text-soft);
+
+    }
+
+    /* -------------------------------------------------------
+
+       RESPONSIVE
+
+    ------------------------------------------------------- */
+
+    @media (max-width: 900px) {
+
+      .navbar {
+
+        padding-inline: 5%;
+
+      }
+
+      .hero {
+
+        flex-direction: column;
+
+        text-align: center;
+
+      }
+
+      .hero-content,
+
+      .hero-side {
+
+        max-width: 100%;
+
+      }
+
+      .hero-actions {
+
+        justify-content: center;
+
+      }
+
+      .section {
+
+        padding-inline: 6%;
+
+      }
+
+      .about-layout {
+
+        grid-template-columns: 1fr;
+
+      }
+
+      .nav-links {
+
+        gap: 10px;
+
+        font-size: 12px;
+
+      }
+
+    }
+</style>
+</head>
+<body>
+<!-- FLOATING BACKGROUND BLOBS -->
+<div class="bg-floating bg1"></div>
+<div class="bg-floating bg2"></div>
+<div class="bg-floating bg3"></div>
+<!-- CUSTOM CURSOR -->
+<div class="cursor-dot"></div>
+<!-- NAVBAR -->
+<header class="navbar">
+<div class="navbar-left">
+<div class="logo-mark"></div>
+<div class="logo">KENZO</div>
+</div>
+<nav>
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#academic">Academic</a></li>
+<li><a href="#nonacademic">Non-Academic</a></li>
+<li><a href="#certificates">Certificates</a></li>
+<li><a href="#documents">Documents</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+<!-- HERO -->
+<section id="home" class="hero">
+<div class="hero-bg"></div>
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<div class="hero-kicker">Portfolio · Student Journey</div>
+<h1>Kenzo Liv <span>Gunawan</span></h1>
+<p>
+
+        Innovation · Discipline · Growth — a student with strong interest in engineering,
+
+        physics, and continuous self–development, building a foundation for a future in Mining Engineering.
+</p>
+<div class="hero-actions">
+<button class="btn-main" onclick="document.querySelector('#about').scrollIntoView({behavior:'smooth'})">
+
+          Explore My Portfolio
+</button>
+<button class="btn-ghost" onclick="document.querySelector('#documents').scrollIntoView({behavior:'smooth'})">
+
+          View Resume & Statement
+</button>
+</div>
+</div>
+<aside class="hero-side">
+<h3>At a Glance</h3>
+<p>
+
+        Active in academic competitions, physical training, and creative projects — combining
+
+        logical thinking with strong discipline and curiosity.
+</p>
+<div class="hero-tags">
+<span class="hero-tag">Physics & Engineering</span>
+<span class="hero-tag">Mining Engineering Interest</span>
+<span class="hero-tag">Financial Literacy</span>
+<span class="hero-tag">Physical Training</span>
+</div>
+</aside>
+</section>
+<!-- ABOUT -->
+<section id="about" class="section">
+<div class="section-header">
+<h2 class="section-title">About Me</h2>
+<p class="section-subtitle">
+
+        A student who enjoys learning complex concepts, transforming them into concrete projects,
+
+        and pushing both mental and physical limits through competitions and personal routines.
+</p>
+</div>
+<div class="about-layout">
+<div class="about-card reveal-on-scroll">
+<h3>Personal Details</h3>
+<p><strong>Name:</strong> Kenzo Liv Gunawan</p>
+<p><strong>Career Interest:</strong> Mining Engineering</p>
+<p><strong>Focus:</strong> Modern physics, sustainable technology, and applied problem solving.</p>
+</div>
+<div class="about-card reveal-on-scroll">
+<h3>Core Skills</h3>
+<ul class="about-list-spaced">
+<li>Mathematical reasoning and quantitative analysis</li>
+<li>Scientific research & experimentation</li>
+<li>Critical thinking and structured problem-solving</li>
+<li>Technical project planning & presentation</li>
+<li>Team collaboration and initiative taking</li>
+</ul>
+</div>
+<div class="about-card reveal-on-scroll">
+<h3>Strengths</h3>
+<ul class="about-list-spaced">
+<li>Quick and adaptive learner</li>
+<li>Driven, consistent, and disciplined with routines</li>
+<li>Curious and eager to explore new fields</li>
+<li>Analytical mindset with strong focus</li>
+<li>Comfortable working under pressure and time limits</li>
+</ul>
+</div>
+<div class="about-card reveal-on-scroll">
+<h3>Weaknesses</h3>
+<ul class="about-list-spaced">
+<li>Tends to overthink certain details</li>
+<li>Sometimes hesitant to delegate tasks to others</li>
+<li>Can be too absorbed in one problem for a long time</li>
+</ul>
+</div>
+</div>
+<!-- EDUCATION JOURNEY -->
+<h3 class="subsection-title">Education Journey</h3>
+<div class="school-grid">
+<article class="school-card">
+<img src="tri11.jp" alt="Sekolah Tridharma">
+<div class="school-info">
+<h4>Sekolah Tridharma</h4>
+<p>Grade 1–4 · Built foundational academic skills, discipline, and basic character values.</p>
+</div>
+</article>
+<article class="school-card">
+<img src="sck3.jpeg" alt="Sekolah Citra Kasih Manado">
+<div class="school-info">
+<h4>Sekolah Citra Kasih Manado</h4>
+<p>Grade 5–9 · Developed stronger logical thinking, social skills, and leadership abilities.</p>
+</div>
+</article>
+<article class="school-card">
+<img src="sdh8.png" alt="Sekolah Dian Harapan Holland Village">
+<div class="school-info">
+<h4>Sekolah Dian Harapan Holland Village</h4>
+<p>Grade 10–12 · Deepened interest in modern physics, engineering concepts, and future career direction.</p>
+</div>
+</article>
+</div>
+</section>
+<!-- ACADEMIC EXPERIENCE -->
+<section id="academic" class="section">
+<div class="section-header">
+<h2 class="section-title">Academic Experience</h2>
+<p class="section-subtitle">
+
+        Academic projects and competitions that sharpened analytical skills, scientific mindset, and public presentation abilities.
+</p>
+</div>
+<div class="card-grid">
+<article class="card reveal-on-scroll">
+<img src="sci6.jpeg" alt="Science Fair Project">
+<h3>Science Fair – Bicycle Generator</h3>
+<p>
+
+          Designed a bicycle generator prototype that produces electricity from pedaling and airflow.
+
+          Explored efficiency, basic physics behind energy conversion, and how small-scale systems can
+
+          contribute to sustainable power ideas.
+</p>
+</article>
+<article class="card reveal-on-scroll">
+<img src="eco13.jpeg" alt="OJK Competition">
+<h3>OJK Financial Quiz – 1st Place</h3>
+<p>
+
+          Led a team to win 1st place in a regional financial literacy quiz.
+
+          Learned how economic principles, fast decision-making, and team communication can combine under time pressure.
+</p>
+</article>
+<article class="card reveal-on-scroll">
+<img src="phy8.jpeg" alt="UNSRAT Modern Physics">
+<h3>UNSRAT Modern Physics – 2nd Place</h3>
+<p>
+
+          Participated in a modern physics competition, presenting ideas related to sustainable
+
+          technology and energy concepts, linking theory with potential real-world uses in Indonesia.
+</p>
+</article>
+<article class="card reveal-on-scroll">
+<img src="eco10.jpeg" alt="Drama P5">
+<h3>Drama P5 – Indonesian Independence</h3>
+<p>
+
+          Played the role of a Japanese general in an independence–themed drama.
+
+          Gained experience in teamwork, expression, discipline, and understanding Indonesian history in a more immersive way.
+</p>
+</article>
+<article class="card reveal-on-scroll">
+<img src="ksr14.jpeg" alt="KSR Participation">
+<h3>KSR Science & Math Activities</h3>
+<p>
+
+          Joined various KSR events to sharpen problem–solving skills, conceptual understanding,
+
+          and competitive mindset across math and science areas.
+</p>
+</article>
+</div>
+<!-- Academic Timeline -->
+<div class="timeline">
+<div class="timeline-item reveal-on-scroll">
+<h4>Early High School</h4>
+<span>Exploring physics & basic engineering</span>
+<p>Started to actively connect class concepts with real–world systems like transport and energy.</p>
+</div>
+<div class="timeline-item reveal-on-scroll">
+<h4>Mid High School</h4>
+<span>Competitions & science projects</span>
+<p>Joined science fairs, quizzes, and modern physics competitions to test knowledge and resilience.</p>
+</div>
+<div class="timeline-item reveal-on-scroll">
+<h4>Late High School</h4>
+<span>Preparing for engineering path</span>
+<p>Focused on building a portfolio, refining goals, and shaping a clear direction towards Mining Engineering.</p>
+</div>
+</div>
+</section>
+<!-- NON-ACADEMIC EXPERIENCE -->
+<section id="nonacademic" class="section">
+<div class="section-header">
+<h2 class="section-title">Non-Academic Experience</h2>
+<p class="section-subtitle">
+
+        Activities that build discipline, endurance, creativity, and mental resilience outside the classroom.
+</p>
+</div>
+<div class="card-grid">
+<article class="card reveal-on-scroll">
+<img src="arm5.jpeg" alt="Arm Wrestling">
+<h3>Arm Wrestling Competition</h3>
+<p>
+
+          Competed in a regional arm wrestling event in the -65kg category, strengthening grip, upper body,
+
+          and competitive spirit, while learning to push limits responsibly.
+</p>
+</article>
+<article class="card reveal-on-scroll">
+<img src="jog4.jpeg" alt="10K Running">
+<h3>10 km Running</h3>
+<p>
+
+          Completed a 10 km run in around 56 minutes, proving that consistent training and self–discipline
+
+          can translate into concrete physical results over time.
+</p>
+</article>
+<article class="card reveal-on-scroll">
+<img src="gym1.jpeg" alt="Gym Training">
+<h3>Gym & Strength Training</h3>
+<p>
+
+          Followed a structured gym routine to build strength, stability, and confidence, reinforcing habits
+
+          like consistency, tracking progress, and setting realistic targets.
+</p>
+</article>
+<article class="card reveal-on-scroll">
+<img src="swimming.jpeg" alt="Swimming">
+<h3>Swimming Practice</h3>
+<p>
+
+          Practiced swimming regularly and reached a 40m / 25-second timing, focusing on breathing control,
+
+          stamina, and body coordination in water.
+</p>
+</article>
+<article class="card reveal-on-scroll">
+<img src="cook15.jpeg" alt="Baking Brownies">
+<h3>Baking Brownies</h3>
+<p>
+
+          Baked brownies and shared/sold them within the school environment as a small entrepreneurship attempt,
+
+          learning about taste testing, feedback, and simple cost calculation.
+</p>
+</article>
+<article class="card reveal-on-scroll">
+<img src="pho7.jpeg" alt="Night sky photography">
+<h3>Photography – Night Sky</h3>
+<p>
+
+          Captured night sky and outdoor scenes as a creative outlet, training the eye to notice detail, framing,
+
+          and lighting — skills that support both aesthetics and patience.
+</p>
+</article>
+</div>
+</section>
+<!-- CERTIFICATES -->
+<section id="certificates" class="section">
+<div class="section-header">
+<h2 class="section-title">Certificates</h2>
+<p class="section-subtitle">
+
+        Formal recognition of academic achievements, competitions, and online learning progress.
+</p>
+</div>
+<!-- GENERAL CERTIFICATES -->
+<h3 class="subsection-title">General Certificates</h3>
+<div class="card-grid">
+<article class="card cert-card reveal-on-scroll">
+<img src="cert12.jpeg" alt="OJK Certificate">
+<h3>OJK Financial Quiz – 1st Place</h3>
+<p>Official certificate for achieving 1st place in a regional financial literacy competition.</p>
+</article>
+<article class="card cert-card reveal-on-scroll">
+<img src="cert16.jpeg" alt="UNSRAT Certificate">
+<h3>UNSRAT Modern Physics – 2nd Place</h3>
+<p>Certificate for placing 2nd in a modern physics competition hosted by a university.</p>
+</article>
+<article class="card cert-card reveal-on-scroll">
+<img src="ksr14.jpeg" alt="KSR Certificate">
+<h3>KSR / Science Competitions</h3>
+<p>Certificate showing active participation in science and physics–related events and training.</p>
+</article>
+</div>
+<!-- COURSERA CERTIFICATE -->
+<h3 class="subsection-title" style="margin-top: 40px;">Coursera Certificate</h3>
+<div class="card-grid">
+<article class="card cert-card reveal-on-scroll">
+<img src="coursera.jpeg" alt="Coursera Certificate">
+<h3>Coursera – Completion Certificate</h3>
+<p>
+
+          Certification of completing a Coursera course, showing readiness to learn independently through
+
+          international online platforms.
+</p>
+</article>
+</div>
+</section>
+<!-- PERSONAL DOCUMENTS -->
+<section id="documents" class="section">
+<div class="section-header">
+<h2 class="section-title">Personal Documents</h2>
+<p class="section-subtitle">
+
+        Key documents that summarize who I am, what I’ve done, and where I want to go academically and professionally.
+</p>
+</div>
+<div class="card-grid">
+<article class="card reveal-on-scroll">
+<h3>Personal Resume</h3>
+<p>
+
+          A structured overview of my educational background, competitions, skills, and major activities
+
+          that reflect my journey as a student and future engineer.
+</p>
+<a href="resume_kenzo.pdf" target="_blank"
+
+           style="background:#c89a6a; padding:10px 22px; display:inline-block; border-radius:30px; margin-top:12px; color:white; text-decoration:none;">
+
+          View Resume
+</a>
+<a href="resume_kenzo.pdf" download
+
+           style="background:#b27b49; padding:10px 22px; display:inline-block; border-radius:30px; margin-top:10px; color:white; text-decoration:none;">
+
+          Download Resume
+</a>
+</article>
+<article class="card reveal-on-scroll">
+<h3>Personal Statement</h3>
+<p>
+
+          A reflective essay that explains my motivations, growth, values, and reasons for pursuing
+
+          fields such as engineering and mining, as well as how I see my future contribution.
+</p>
+<a href="personal_statement.pdf" target="_blank"
+
+           style="background:#c89a6a; padding:10px 22px; display:inline-block; border-radius:30px; margin-top:12px; color:white; text-decoration:none;">
+
+          View Personal Statement
+</a>
+<a href="personal_statement.pdf" download
+
+           style="background:#b27b49; padding:10px 22px; display:inline-block; border-radius:30px; margin-top:10px; color:white; text-decoration:none;">
+
+          Download Statement
+</a>
+</article>
+</div>
+</section>
+<!-- CONTACT -->
+<section id="contact" class="section">
+<div class="section-header">
+<h2 class="section-title">Contact</h2>
+<p class="section-subtitle">
+
+        Open for conversations related to science, engineering, competitions, or collaboration opportunities.
+</p>
+</div>
+<div class="contact-grid">
+<div class="contact-card">
+<h3>Contact Information</h3>
+<ul>
+<li><strong>Email:</strong> kenzolivgunawan@gmail.com</li>
+<li><strong>Instagram:</strong> @kenzogunawann</li>
+<li><strong>WhatsApp:</strong> +62 853-2666-5154</li>
+</ul>
+</div>
+<div class="contact-card">
+<h3>Send a Message</h3>
+<form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you for your message!');">
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<textarea placeholder="Your Message" required></textarea>
+<button type="submit">Send Message</button>
+</form>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="footer">
+<p>© 2025 Kenzo Liv Gunawan · Personal Portfolio</p>
+</footer>
+<!-- JS: Smooth scroll, reveal, cursor -->
+<script>
+
+    // Smooth scroll for nav links
+
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
+
+      link.addEventListener('click', e => {
+
+        e.preventDefault();
+
+        const target = document.querySelector(link.getAttribute('href'));
+
+        if (target) {
+
+          const offset = 70;
+
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+
+          window.scrollTo({ top, behavior: 'smooth' });
+
+        }
+
+      });
+
+    });
+
+    // Reveal on scroll
+
+    const revealElements = document.querySelectorAll('.card, .school-card, .timeline-item, .reveal-on-scroll');
+
+    function revealOnScroll() {
+
+      const trigger = window.innerHeight * 0.88;
+
+      revealElements.forEach(el => {
+
+        const top = el.getBoundingClientRect().top;
+
+        if (top < trigger) {
+
+          el.classList.add('reveal');
+
+        }
+
+      });
+
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+
+    window.addEventListener('load', revealOnScroll);
+
+    // Custom cursor
+
+    const cursor = document.querySelector('.cursor-dot');
+
+    document.addEventListener('mousemove', e => {
+
+      cursor.style.top = e.clientY + 'px';
+
+      cursor.style.left = e.clientX + 'px';
+
+    });
+</script>
+</body>
+</html>
+ 
